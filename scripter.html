@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shyam · Roblox scripter</title>
+<style>
+:root{color-scheme:dark;--bg:#07070f;--panel:#0f0f1d;--line:#25254a;--text:#f2f2fc;--mut:#9b9bbd;--a1:#8b5cf6;--a2:#22d3ee;--a3:#f472b6;--grad:linear-gradient(120deg,#8b5cf6,#22d3ee);--mono:ui-monospace,"JetBrains Mono","Fira Code",Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;z-index:-1;width:520px;height:520px;border-radius:50%;filter:blur(110px);opacity:.35;pointer-events:none}
+body::before{background:#8b5cf6;top:-140px;right:-120px;animation:drift 14s ease-in-out infinite alternate}
+body::after{background:#22d3ee;bottom:-200px;left:-160px;opacity:.22;animation:drift 18s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(-90px,70px) scale(1.2)}}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-family:var(--mono);font-size:.85rem}
+.logo{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700;font-size:1rem}
+nav a{position:relative;color:var(--mut);text-decoration:none;margin-left:22px;transition:color .2s}
+nav a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:100%;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav a:hover{color:var(--text)}
+nav a:hover::after{transform:scaleX(1)}
+
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;align-items:center;padding:56px 0 40px}
+.hero>*{animation:rise .8s both}
+.hero>*:nth-child(2){animation-delay:.2s}
+@keyframes rise{from{opacity:0;translate:0 26px}}
+.kicker{font-family:var(--mono);color:var(--a2);font-size:.85rem}
+.kicker::after{content:"_";animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+h1{font-size:clamp(2.6rem,7vw,4.4rem);line-height:1.05;margin:.2em 0 .3em;letter-spacing:-.03em}
+h1 em{font-style:normal;background:linear-gradient(120deg,#8b5cf6,#22d3ee,#f472b6,#8b5cf6);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:-300% 0}}
+.lead{color:var(--mut);max-width:460px}
+.cta{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap}
+
+.btn{position:relative;overflow:hidden;font-family:var(--mono);font-size:.9rem;padding:13px 24px;border-radius:10px;text-decoration:none;border:1px solid var(--line);color:var(--text);background:var(--panel);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
+.btn::before{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn:hover::before{left:130%}
+.btn:hover{transform:translateY(-4px);border-color:var(--a1);box-shadow:0 10px 28px rgba(139,92,246,.35)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn.main{background:var(--grad);border-color:transparent;color:#fff;font-weight:700}
+.btn.main:hover{box-shadow:0 12px 32px rgba(34,211,238,.4)}
+.btn.off{opacity:.35;pointer-events:none}
+
+.code{background:rgba(15,15,29,.8);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-family:var(--mono);font-size:.82rem;transition:transform .4s,box-shadow .4s,border-color .4s;animation:rise .8s .2s both,bob 6s ease-in-out 1s infinite}
+@keyframes bob{50%{translate:0 -8px}}
+.code:hover{border-color:var(--a1);box-shadow:0 0 50px rgba(139,92,246,.3)}
+.code .top{display:flex;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line)}
+.code .top i{width:11px;height:11px;border-radius:50%}
+.code .top i:nth-child(1){background:#ff5f57}.code .top i:nth-child(2){background:#febc2e}.code .top i:nth-child(3){background:#28c840}
+.code .top span{margin-left:8px;color:var(--mut);font-size:.75rem}
+.code pre{margin:0;padding:16px 18px;overflow-x:auto;line-height:1.7}
+.k{color:var(--a3)}.s{color:#86efac}.n{color:#fbbf24}.f{color:var(--a2)}.c{color:var(--mut)}
+
+.totals{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:8px 0 10px}
+.tot{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:18px 20px;transition:transform .3s,border-color .3s,box-shadow .3s}
+.tot:hover{transform:translateY(-6px);border-color:var(--a2);box-shadow:0 12px 30px rgba(34,211,238,.2)}
+.tot b{display:block;font-family:var(--mono);font-size:1.9rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tot span{color:var(--mut);font-size:.85rem}
+
+section{padding:52px 0 8px}
+h2{font-family:var(--mono);font-size:1.15rem;margin:0 0 22px;font-weight:600}
+h2::before{content:"// ";color:var(--a1)}
+.reveal{opacity:0;translate:0 34px;transition:opacity .8s,translate .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;translate:0 0}
+html:not(.js) .reveal{opacity:1;translate:none}
+
+
+.controls{display:flex;gap:10px;margin-bottom:22px}
+.controls select{margin-left:auto;font-family:var(--mono);font-size:.82rem;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px 14px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.controls select:hover,.controls select:focus{border-color:var(--a1);box-shadow:0 0 0 3px rgba(139,92,246,.25);outline:none}
+
+.projects{display:flex;flex-direction:column;gap:32px}
+.project{display:grid;grid-template-columns:1.4fr 1fr;background:var(--panel);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:opacity .8s,translate .8s cubic-bezier(.2,.8,.2,1),transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+.project:nth-child(even){grid-template-columns:1fr 1.4fr}
+.project:nth-child(even) .media{order:2}
+.project:hover{transform:translateY(-8px);border-color:var(--a1);box-shadow:0 22px 54px rgba(139,92,246,.3)}
+.media{display:flex;align-items:center;padding:18px;background:linear-gradient(135deg,#140f33,#0a1c2b)}
+.frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#050510;border:1px solid var(--line);transition:border-color .3s,box-shadow .3s}
+.project:hover .frame{border-color:var(--a2);box-shadow:0 0 30px rgba(34,211,238,.25)}
+.frame iframe,.frame video,.frame>img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;display:block}
+.ytthumb{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:linear-gradient(135deg,#1a1440,#0e2a3a);cursor:pointer;overflow:hidden}
+.ytthumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s,filter .3s}
+.ytthumb:hover img{transform:scale(1.06);filter:brightness(.8)}
+.ytthumb .playicon{position:absolute;left:50%;top:50%;margin:-31px 0 0 -31px;transition:transform .25s}
+.ytthumb:hover .playicon{transform:scale(1.2)}
+.ytlabel{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-family:var(--mono);font-size:.85rem;color:var(--text)}
+.placeholder{position:absolute;inset:10px;border:2px dashed #34346a;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--mut);font-family:var(--mono);font-size:.85rem;text-align:center;padding:10px;transition:border-color .3s,color .3s}
+.project:hover .placeholder{border-color:var(--a1);color:var(--text)}
+.playicon{width:62px;height:62px;border-radius:50%;background:var(--grad);position:relative;animation:pulse 2.4s ease-in-out infinite}
+.playicon::after{content:"";position:absolute;left:25px;top:19px;border-left:19px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent}
+@keyframes pulse{50%{transform:scale(1.12);box-shadow:0 0 30px rgba(139,92,246,.6)}}
+.info{padding:30px 32px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.num{font-family:var(--mono);font-size:.82rem;color:var(--a1)}
+.title{font-weight:800;font-size:1.6rem;line-height:1.2;transition:color .25s}
+.project:hover .title{color:var(--a2)}
+.desc{color:var(--mut);margin:0}
+.nums{display:flex;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:.85rem}
+.nums span{background:#16162e;border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--mut);transition:border-color .2s,transform .2s}
+.nums span:hover{border-color:var(--a2);transform:translateY(-2px)}
+.nums b{color:var(--text)}
+.actions{display:flex;gap:12px;margin-top:6px;flex-wrap:wrap}
+.actions a{position:relative;overflow:hidden;text-align:center;font-family:var(--mono);font-size:.9rem;padding:12px 26px;border-radius:10px;text-decoration:none;border:1px solid var(--line);color:var(--text);transition:transform .2s,box-shadow .2s,border-color .2s}
+.actions a::before{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);transform:skewX(-20deg);transition:left .6s}
+.actions a:hover::before{left:130%}
+.actions a:hover{transform:translateY(-3px);border-color:var(--a2)}
+.actions a.play{background:var(--grad);border-color:transparent;color:#fff;font-weight:700}
+.actions a.play:hover{box-shadow:0 10px 26px rgba(34,211,238,.45)}
+.actions a.off{opacity:.35;pointer-events:none}
+@media(max-width:820px){.project,.project:nth-child(even){grid-template-columns:1fr}.project:nth-child(even) .media{order:0}.info{padding:22px}}
+.about p{color:var(--mut);max-width:640px;margin:0}
+.links{display:flex;flex-wrap:wrap;gap:18px}
+.big{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:14px;font-size:1.25rem;font-weight:700;padding:22px 44px;border-radius:16px;min-width:210px;border:none;color:#fff;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,filter .25s;animation:glow 2.8s ease-in-out infinite}
+.big.discord{--c:88,101,242;background:linear-gradient(120deg,#5865f2,#8b5cf6)}
+.big.roblox{--c:244,63,110;background:linear-gradient(120deg,#f43f6e,#f472b6)}
+.big::before{width:50%;left:-80%}
+.btn.big:hover{transform:translateY(-7px) scale(1.06);box-shadow:0 16px 38px rgba(var(--c),.55);filter:brightness(1.1)}
+.big:active{transform:translateY(-1px) scale(.97)}
+.big .arrow{display:inline-block;transition:transform .25s}
+.big:hover .arrow{transform:translate(6px,-6px) rotate(8deg)}
+.big.off{animation:none}
+@keyframes glow{0%,100%{box-shadow:0 0 0 rgba(var(--c),0)}50%{box-shadow:0 0 28px rgba(var(--c),.4)}}
+
+footer{margin-top:70px;padding:26px 0 40px;border-top:1px solid var(--line);color:var(--mut);font-family:var(--mono);font-size:.8rem}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:24px}.tot b{font-size:1.35rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;translate:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <span class="logo">&lt;shyam/&gt;</span>
+    <div><a href="#projects">projects</a><a href="#contact">contact</a></div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <div class="kicker">&gt; roblox scripter</div>
+      <h1>I build game <em>systems</em> in Luau.</h1>
+      <p class="lead" id="tagline"></p>
+      <div class="cta">
+        <a class="btn main" href="#projects">View projects</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="code">
+      <div class="top"><i></i><i></i><i></i><span>Shyam.lua</span></div>
+<pre><span class="k">local</span> Shyam = {
+  role = <span class="s">"Roblox scripter"</span>,
+  language = <span class="s">"Luau"</span>,
+  projects = <span class="n" id="codeCount">0</span>,
+  available = <span class="k">true</span>,
+}
+
+<span class="k">function</span> <span class="f">Shyam:build</span>(idea)
+  <span class="c">-- idea in, working game out</span>
+  <span class="k">return</span> idea
+<span class="k">end</span></pre>
+    </div>
+  </header>
+
+  <div class="totals reveal">
+    <div class="tot"><b id="tProj">0</b><span>projects</span></div>
+    <div class="tot"><b id="tVisits">0</b><span>total visits</span></div>
+    <div class="tot"><b id="tLikes">0</b><span>total likes</span></div>
+  </div>
+
+  <section id="projects" class="reveal">
+    <h2>projects</h2>
+    <div class="controls" id="filters">
+      <select id="sort" aria-label="Sort projects">
+        <option value="default">Original order</option>
+        <option value="visits">Most visits</option>
+        <option value="likes">Most likes</option>
+        <option value="az">A–Z</option>
+      </select>
+    </div>
+    <div class="projects" id="grid"></div>
+  </section>
+
+  <section id="about" class="about reveal">
+    <h2>about</h2>
+    <p id="about-text"></p>
+  </section>
+
+  <section id="contact" class="reveal">
+    <h2>contact</h2>
+    <div class="links" id="contactList"></div>
+  </section>
+
+  <footer>© <span id="year"></span> Shyam · built with Luau and caffeine</footer>
+</div>
+
+<script>
+/* ============================================================
+   EDIT EVERYTHING HERE
+   ============================================================ */
+const PROFILE = {
+  tagline: "Gameplay systems, UI logic and data saving for Roblox experiences. Clean, readable code that other developers can build on.",
+  about: "Write a few sentences about yourself here: how you got into scripting, what you enjoy building, and what kind of work you are looking for.",
+  // Paste your links between the quotes. Empty = greyed out button.
+  contact: [
+    { label: "Discord", href: "" },   // e.g. "https://discord.com/users/YOUR_ID" or a server invite
+    { label: "Roblox",  href: "" }    // e.g. "https://www.roblox.com/users/YOUR_ID/profile"
+  ]
+};
+
+/* video : YouTube link (watch / youtu.be / shorts) or a file like "videos/demo.mp4"
+            ("" = empty video space)
+   image : picture shown when there is no video, or the poster of an .mp4
+            ("" = nothing)
+   link  : Roblox game URL ("" = greyed out Play button)
+   code  : source code link, e.g. GitHub ("" = hidden)
+   visits / likes : numbers                                   */
+const PROJECTS = [
+  {
+    title: "Deathbound",
+    desc: "I scripted the core round system that runs each match from start to finish, plus a character morphing system that transforms players during gameplay.",
+    video: "", image: "", link: "https://www.roblox.com/games/80849961828681/Deathbound", code: "", visits: 0, likes: 0
+  },
+  { title: "Obby Game", desc: "What the game is and what you scripted.", video: "https://youtu.be/09QFjmK5njg", image: "", link: "https://www.roblox.com/games/114804062352452/Ultimate-Obby", code: "", visits: 0, likes: 0 },
+  { title: "Project name", desc: "What the game is and what you scripted.", video: "", image: "", link: "", code: "", visits: 0, likes: 0 },
+  { title: "Project name", desc: "What the game is and what you scripted.", video: "", image: "", link: "", code: "", visits: 0, likes: 0 }
+];
+/* ============================================================ */
+
+const $ = id => document.getElementById(id);
+const fmt = n => Number(n || 0).toLocaleString("en-US");
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+let sortBy = "default";
+
+function mediaFor(p) {
+  const url = p.video || "";
+  const yt = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
+  if (yt) {
+    const id = yt[1];
+    const btn = el("button", "ytthumb");
+    btn.type = "button";
+    btn.setAttribute("aria-label", "Play video: " + p.title);
+    const img = el("img");
+    img.src = "https://i.ytimg.com/vi/" + id + "/maxresdefault.jpg";
+    img.alt = p.title + " video thumbnail";
+    img.onerror = () => {
+      img.onerror = () => { img.remove(); btn.appendChild(el("span", "ytlabel", "Click to play video")); };
+      img.src = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
+    };
+    btn.append(img, el("div", "playicon"));
+    btn.onclick = () => {
+      const f = el("iframe");
+      f.src = "https://www.youtube.com/embed/" + id + "?autoplay=1&rel=0";
+      f.title = p.title + " video"; f.allowFullscreen = true;
+      f.allow = "autoplay; accelerometer; encrypted-media; picture-in-picture; fullscreen";
+      btn.replaceWith(f);
+    };
+    return btn;
+  }
+  if (/\.(mp4|webm|mov)(\?.*)?$/i.test(url)) {
+    const v = el("video");
+    v.src = url; v.controls = true; v.preload = "metadata"; v.playsInline = true;
+    if (p.image) v.poster = p.image;
+    return v;
+  }
+  if (url) {
+    const f = el("iframe");
+    f.src = url; f.title = p.title + " video"; f.loading = "lazy"; f.allowFullscreen = true;
+    return f;
+  }
+  if (p.image) {
+    const img = el("img");
+    img.src = p.image; img.alt = p.title; img.loading = "lazy";
+    return img;
+  }
+  const ph = el("div", "placeholder");
+  ph.append(el("div", "playicon"), el("span", "", "Your gameplay video goes here"));
+  return ph;
+}
+
+function project(p, i) {
+  const c = el("article", "project reveal");
+  const media = el("div", "media"), frame = el("div", "frame");
+  frame.appendChild(mediaFor(p));
+  media.appendChild(frame);
+
+  const info = el("div", "info");
+  info.appendChild(el("div", "num", String(i + 1).padStart(2, "0") + " / project"));
+  info.appendChild(el("div", "title", p.title));
+  info.appendChild(el("p", "desc", p.desc));
+
+  const nums = el("div", "nums");
+  const v = el("span"); v.append("visits ", el("b", "", fmt(p.visits)));
+  const l = el("span"); l.append("likes ", el("b", "", fmt(p.likes)));
+  nums.append(v, l);
+  info.appendChild(nums);
+
+  const act = el("div", "actions");
+  const play = el("a", "play" + (p.link ? "" : " off"), "Play game");
+  if (p.link) { play.href = p.link; play.target = "_blank"; play.rel = "noopener"; }
+  act.appendChild(play);
+  if (p.code) {
+    const a = el("a", "", "Source code");
+    a.href = p.code; a.target = "_blank"; a.rel = "noopener";
+    act.appendChild(a);
+  }
+  const ytm = (p.video || "").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
+  if (ytm) {
+    const a = el("a", "", "Watch on YouTube ↗");
+    a.href = "https://www.youtube.com/watch?v=" + ytm[1]; a.target = "_blank"; a.rel = "noopener";
+    act.appendChild(a);
+  }
+  info.appendChild(act);
+  c.append(media, info);
+  return c;
+}
+
+function render() {
+  let list = [...PROJECTS];
+  if (sortBy === "visits") list = [...list].sort((a, b) => b.visits - a.visits);
+  if (sortBy === "likes")  list = [...list].sort((a, b) => b.likes - a.likes);
+  if (sortBy === "az")     list = [...list].sort((a, b) => a.title.localeCompare(b.title));
+  $("grid").replaceChildren(...list.map(project));
+  observeAll();
+}
+
+$("sort").onchange = e => { sortBy = e.target.value; render(); };
+
+// Fill the rest of the page
+$("tagline").textContent = PROFILE.tagline;
+$("about-text").textContent = PROFILE.about;
+PROFILE.contact.forEach(c => {
+  const a = el("a", "btn main big " + c.label.toLowerCase() + (c.href ? "" : " off"), c.label + " ");
+  a.appendChild(el("span", "arrow", "↗"));
+  if (c.href) { a.href = c.href; a.target = "_blank"; a.rel = "noopener"; }
+  $("contactList").appendChild(a);
+});
+$("tProj").textContent = PROJECTS.length;
+$("codeCount").textContent = PROJECTS.length;
+$("tVisits").textContent = fmt(PROJECTS.reduce((s, p) => s + (p.visits || 0), 0));
+$("tLikes").textContent = fmt(PROJECTS.reduce((s, p) => s + (p.likes || 0), 0));
+$("year").textContent = new Date().getFullYear();
+// Scroll-in animation
+document.documentElement.classList.add("js");
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+}), { threshold: .1 });
+function observeAll() { document.querySelectorAll(".reveal:not(.in)").forEach(x => io.observe(x)); }
+render();
+</script>
+</body>
+</html>
